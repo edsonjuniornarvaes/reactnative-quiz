@@ -1,12 +1,13 @@
 import { View } from "react-native";
-import Animated, { BounceIn } from "react-native-reanimated";
-import {
-  Canvas,
+import { useEffect } from "react";
+import Animated, {
+  BounceIn,
   Easing,
-  LinearGradient,
-  Path,
-  useLoop,
-} from "@shopify/react-native-skia";
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from "react-native-reanimated";
+import { Canvas, LinearGradient, Path } from "@shopify/react-native-skia";
 
 import TrophySvg from "../../assets/trophy.svg";
 
@@ -14,15 +15,21 @@ import { styles } from "./styles";
 import { THEME } from "../../styles/theme";
 
 export function Stars() {
-  const backStarsBlinkAnimated = useLoop({
-    duration: 2000,
-    easing: Easing.ease,
-  });
+  const backStarsBlinkAnimated = useSharedValue(0);
+  const frontStarsBlinkAnimated = useSharedValue(0);
 
-  const frontStarsBlinkAnimated = useLoop({
-    duration: 2000,
-    easing: Easing.bounce,
-  });
+  useEffect(() => {
+    backStarsBlinkAnimated.value = withRepeat(
+      withTiming(1, { duration: 2000, easing: Easing.ease }),
+      -1,
+      true
+    );
+    frontStarsBlinkAnimated.value = withRepeat(
+      withTiming(1, { duration: 2000, easing: Easing.bounce }),
+      -1,
+      true
+    );
+  }, [backStarsBlinkAnimated, frontStarsBlinkAnimated]);
 
   return (
     <View style={styles.container}>

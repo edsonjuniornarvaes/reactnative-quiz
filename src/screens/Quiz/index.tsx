@@ -15,7 +15,7 @@ import Animated, {
 } from "react-native-reanimated";
 import { GestureDetector, Gesture } from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics";
-import { Audio } from "expo-av";
+import { createAudioPlayer } from "expo-audio";
 
 import { styles } from "./styles";
 import { THEME } from "../../styles/theme";
@@ -65,10 +65,8 @@ export function Quiz() {
       ? require("../../assets/correct.mp3")
       : require("../../assets/wrong.mp3");
 
-    const { sound } = await Audio.Sound.createAsync(file, { shouldPlay: true });
-
-    await sound.setPositionAsync(0);
-    await sound.playAsync();
+    const player = createAudioPlayer(file);
+    player.play();
   }
 
   function handleSkipConfirm() {

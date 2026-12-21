@@ -15,6 +15,8 @@ export const THEME = {
     DANGER_LIGHT: "#F75A68",
 
     LABEL: "#A6A1B2",
+    STAR_BLUE: "#4D7CFE",
+    STAR_GRAY: "#8D8D99",
   },
   FONTS: {
     REGULAR: "Roboto_400Regular",
