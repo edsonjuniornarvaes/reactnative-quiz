@@ -22,8 +22,6 @@ export default function App() {
     <GestureHandlerRootView style={{ flex: 1 }}>
       <StatusBar
         barStyle="light-content"
-        backgroundColor="transparent"
-        translucent
       />
       <Routes />
     </GestureHandlerRootView>

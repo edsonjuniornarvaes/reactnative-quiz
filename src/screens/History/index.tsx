@@ -7,7 +7,7 @@ import Animated, {
   SlideInRight,
   SlideOutRight,
 } from "react-native-reanimated";
-import { Swipeable } from "react-native-gesture-handler";
+import Swipeable, { SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
 
 import { historyGetAll, historyRemove } from "../../storage/quizHistoryStorage";
 
@@ -24,7 +24,7 @@ export function History() {
 
   const { goBack } = useNavigation();
 
-  const swipeableRef = useRef<Swipeable[]>([]);
+  const swipeableRef = useRef<SwipeableMethods[]>([]);
 
   async function fetchHistory() {
     const response = await historyGetAll();
@@ -79,7 +79,7 @@ export function History() {
             layout={Layout.springify()}
           >
             <Swipeable
-              ref={(ref) => {
+              ref={(ref: SwipeableMethods | null) => {
                 if (ref) {
                   swipeableRef.current.push(ref);
                 }
